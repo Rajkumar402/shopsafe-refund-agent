@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+data/refund_agent.db
+data/chroma_db/
+.pytest_cache/
+eval_report.json
+.streamlit/secrets.toml

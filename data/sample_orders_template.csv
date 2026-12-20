@@ -1,0 +1,4 @@
+order_id,customer_id,customer_name,customer_email,item_name,category,price,order_date,delivery_date,status
+A201,C20,Demo Buyer,demo.buyer@example.com,Smartwatch Strap,accessories,1299,2026-12-15,2026-12-18,delivered
+A202,C20,Demo Buyer,demo.buyer@example.com,Noise-Cancelling Headset,electronics,4999,2026-12-14,2026-12-17,delivered
+A203,C21,Store Customer,store.customer@example.com,Gift Voucher INR 1500,digital_gift_card,1500,2026-12-18,2026-12-18,delivered

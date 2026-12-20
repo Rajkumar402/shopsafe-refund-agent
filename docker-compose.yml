@@ -1,0 +1,31 @@
+services:
+  api:
+    build: .
+    container_name: shopsafe-api
+    ports:
+      - "8000:8000"
+    environment:
+      - LLM_PROVIDER=${LLM_PROVIDER:-fake}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+      - ADMIN_API_KEY=${ADMIN_API_KEY:-}
+    volumes:
+      - shopsafe_data:/app/data
+    command: ["uvicorn", "src.api:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  ui:
+    build: .
+    container_name: shopsafe-ui
+    depends_on:
+      - api
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://api:8000
+      - ADMIN_API_KEY=${ADMIN_API_KEY:-}
+    volumes:
+      - shopsafe_data:/app/data
+    command: ["streamlit", "run", "src/ui.py", "--server.port=8501", "--server.address=0.0.0.0"]
+
+volumes:
+  shopsafe_data:
